@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXBOOK - Mis Apartados</title>
+    <link rel="icon" type="image/jpeg" href="img/logoo.jpeg">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f6f0;
+            color: #2b2b2b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2dad0;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 55px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        nav a {
+            font-weight: 500;
+            font-size: 15px;
+            color: #555;
+            transition: color 0.2s;
+        }
+
+        nav a:hover, nav a.active {
+            color: #4a2c11;
+            font-weight: 600;
+        }
+
+        main {
+            flex: 1;
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .page-title {
+            font-size: 24px;
+            color: #2b2b2b;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #e2dad0;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            margin-bottom: 25px;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            border-bottom: 2px solid #f0e6df;
+            padding: 12px;
+            font-size: 14px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #f0e6df;
+            vertical-align: middle;
+        }
+
+        .book-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .book-info img {
+            width: 45px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+            background-color: #eee;
+        }
+
+        .book-title {
+            font-weight: 600;
+            font-size: 15px;
+            color: #2b2b2b;
+            display: block;
+        }
+
+        .book-author {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .price-col {
+            font-weight: 600;
+            color: #4a2c11;
+        }
+
+        .btn-cancel {
+            background-color: transparent;
+            border: 1px solid #d32f2f;
+            color: #d32f2f;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-cancel:hover {
+            background-color: #d32f2f;
+            color: #ffffff;
+        }
+
+        .summary-section {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #f0e6df;
+        }
+
+        .summary-row {
+            display: flex;
+            gap: 20px;
+            font-size: 15px;
+            color: #555;
+        }
+
+        .summary-row.total-row {
+            font-size: 18px;
+            font-weight: 700;
+            color: #4a2c11;
+        }
+
+        .checkout-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background-color: #faf7f2;
+            padding: 20px;
+            border-radius: 6px;
+            border: 1px dashed #d8c2b0;
+        }
+
+        .checkout-section h3 {
+            font-size: 16px;
+            color: #4a2c11;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .input-group input.error {
+            border-color: #d32f2f;
+        }
+
+        .btn-confirm {
+            background-color: #4a2c11;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-confirm:hover {
+            background-color: #36200c;
+        }
+
+        .error-text {
+            color: #d32f2f;
+            font-size: 12px;
+            display: none;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+
+        footer {
+            background-color: #ffffff;
+            border-top: 1px solid #e2dad0;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            color: #777;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="index.html">
+                <img src="img/logoo.jpeg" alt="EXBOOK Logo" class="logo-img">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="catalogo.html">Catálogo</a></li>
+                <li><a href="apartados.html" class="active">Mis Apartados (<span id="apartCount">0</span>)</a></li>
+                <li><a href="login.html">Iniciar Sesión</a></li>
+                <li><a href="registro.html">Registrarse</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2 class="page-title">Mis Libros Apartados</h2>
+
+        <div class="card" id="mainCard">
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Libro</th>
+                            <th>Estado</th>
+                            <th>Precio</th>
+                            <th style="text-align: right;">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyApartados">
+                        </tbody>
+                </table>
+            </div>
+
+            <div class="summary-section">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Total a pagar en tienda:</span>
+                    <span id="totalPrice">$0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card checkout-section" id="checkoutCard">
+            <h3>Finalizar Apartado</h3>
+            <p style="font-size: 14px; color: #666;">Ingresa tu número de transferencia o ticket para validar tu pedido:</p>
+            <div class="input-group">
+                <input type="text" id="transactionCode" placeholder="Ej. TXN-123456">
+                <button class="btn-confirm" id="btnConfirm">Confirmar Apartado</button>
+            </div>
+            <span class="error-text" id="errorMessage">Por favor, ingresa un número de transferencia válido.</span>
+        </div>
+
+        <div class="card empty-state" id="emptyState" style="display: none;">
+            <h3>No tienes libros apartados</h3>
+            <p style="margin-top: 8px;">Explora nuestro catálogo para añadir tus lecturas favoritas.</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 EXBOOK.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tbody = document.getElementById('tbodyApartados');
+            const mainCard = document.getElementById('mainCard');
+            const checkoutCard = document.getElementById('checkoutCard');
+            const emptyState = document.getElementById('emptyState');
+            const subtotalEl = document.getElementById('subtotal');
+            const totalEl = document.getElementById('totalPrice');
+            const countSpan = document.getElementById('apartCount');
+            const btnConfirm = document.getElementById('btnConfirm');
+            const transactionInput = document.getElementById('transactionCode');
+            const errorMessage = document.getElementById('errorMessage');
+
+            function obtenerApartados() {
+                return JSON.parse(localStorage.getItem('librosApartados')) || [];
+            }
+
+            function guardarApartados(apartados) {
+                localStorage.setItem('librosApartados', JSON.stringify(apartados));
+            }
+
+            function renderizarTabla() {
+                const apartados = obtenerApartados();
+                tbody.innerHTML = '';
+
+                if (countSpan) countSpan.textContent = apartados.length;
+
+                if (apartados.length === 0) {
+                    if (mainCard) mainCard.style.display = 'none';
+                    if (checkoutCard) checkoutCard.style.display = 'none';
+                    if (emptyState) emptyState.style.display = 'block';
+                    return;
+                }
+
+                if (mainCard) mainCard.style.display = 'block';
+                if (checkoutCard) checkoutCard.style.display = 'flex';
+                if (emptyState) emptyState.style.display = 'none';
+
+                let subtotalSum = 0;
+
+                apartados.forEach((libro, index) => {
+                    const precioNum = parseFloat(libro.precio.replace('$', '').replace(',', '').trim()) || 0;
+                    subtotalSum += precioNum;
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>
+                            <div class="book-info">
+                                <img src="${libro.imagen}" alt="Portada">
+                                <div>
+                                    <span class="book-title">${libro.titulo}</span>
+                                    <span class="book-author">${libro.autor}</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge badge-pending">Pendiente</span></td>
+                        <td class="price-col">${libro.precio}</td>
+                        <td style="text-align: right;">
+                            <button class="btn-cancel" data-index="${index}">Cancelar</button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+                if (subtotalEl) subtotalEl.textContent = `$${subtotalSum.toFixed(2)}`;
+                if (totalEl) totalEl.textContent = `$${subtotalSum.toFixed(2)}`;
+            }
+
+            tbody.addEventListener('click', (e) => {
+                if (e.target.classList.contains('btn-cancel')) {
+                    const index = e.target.getAttribute('data-index');
+                    let apartados = obtenerApartados();
+                    apartados.splice(index, 1);
+                    guardarApartados(apartados);
+                    renderizarTabla();
+                }
+            });
+
+            if (btnConfirm) {
+                btnConfirm.addEventListener('click', () => {
+                    const transactionValue = transactionInput.value.trim();
+
+                    if (transactionValue === "") {
+                        transactionInput.classList.add('error');
+                        if (errorMessage) errorMessage.style.display = 'block';
+                        transactionInput.focus();
+                    } else {
+                        transactionInput.classList.remove('error');
+                        if (errorMessage) errorMessage.style.display = 'none';
+                        alert(`¡Gracias! Tu apartado ha sido confirmado con el N°: ${transactionValue}.`);
+                        
+                        localStorage.removeItem('librosApartados');
+                        renderizarTabla();
+                    }
+                });
+            }
+
+            renderizarTabla();
+        });
+    </script>
+</body>
+</html>

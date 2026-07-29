@@ -1,0 +1,67 @@
+<?php require_once 'obtener_libros.php'; ?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXBOOK - Catálogo de Libros</title>
+    <style>
+        .catalogo-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+            justify-content: center;
+        }
+        .libro-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            width: 200px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .libro-card img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .libro-titulo {
+            font-size: 16px;
+            font-weight: bold;
+            margin: 10px 0 5px;
+        }
+        .libro-autor {
+            color: #666;
+            font-size: 14px;
+        }
+        .libro-precio {
+            color: #8c5319;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 style="text-align: center; margin-top: 20px;">Catálogo de Libros</h1>
+
+    <div class="catalogo-container">
+        <?php if (!empty($libros)): ?>
+            <?php foreach ($libros as $libro): ?>
+                <div class="libro-card">
+                    <img src="<?php echo htmlspecialchars($libro['imagen']); ?>" alt="<?php echo htmlspecialchars($libro['titulo']); ?>">
+                    <div class="libro-titulo"><?php echo htmlspecialchars($libro['titulo']); ?></div>
+                    <div class="libro-autor"><?php echo htmlspecialchars($libro['autor']); ?></div>
+                    <div class="libro-precio">$<?php echo number_format($libro['precio'], 2); ?></div>
+                </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>No hay libros registrados en este momento.</p>
+        <?php endif; ?>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXBOOK - Tu Librería Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/jpeg" href="img/logoo.jpeg">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="index.html">
+                <img src="img/logoo.jpeg" alt="EXBOOK Logo" class="logo-img">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="catalogo.html">Catálogo</a></li>
+                <li><a href="apartados.html">Mis Apartados <span id="contadorApartados">(0)</span></a></li>
+                <li><a href="login.html">Iniciar Sesión</a></li>
+                <li><a href="registro.html">Registrarse</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="buscador-principal">
+            <h2>Encuentra tu próxima lectura</h2>
+            <p>Busca, filtra y aparta tus libros favoritos de forma rápida.</p>
+            <form id="formBuscador">
+                <input type="text" id="inputBuscar" name="buscar" placeholder="Buscar por título o autor...">
+                
+                <select id="selectCategoria" name="categoria">
+                    <option value="">Todas las categorías</option>
+                    <option value="ficción distópica">Ficción distópica</option>
+                    <option value="ficción fantástica">Ficción fantástica</option>
+                    <option value="novela">Novela</option>
+                    <option value="ciencia ficción">Ciencia Ficción</option>
+                    <option value="terror">Terror</option>
+                    <option value="fantasía">Fantasía</option>
+                </select>
+
+                <button type="submit">Buscar</button>
+            </form>
+        </section>
+
+        <hr>
+
+        <section class="novedades">
+            <h2>Últimas Novedades</h2>
+            
+            <div id="sinResultados" style="display: none; text-align: center; color: #888; margin: 20px 0;">
+                <p>No se encontraron libros que coincidan con tu búsqueda.</p>
+            </div>
+
+            <div class="contenedor-libros" id="contenedorLibros">
+                
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780385490818-M.jpg" alt="El cuento de la criada" width="150">
+                    <h3>El cuento de la criada</h3>
+                    <p class="autor">Autor: Margaret Atwood</p>
+                    <p class="categoria">Categoría: Ficción distópica</p>
+                    <span class="precio">$349.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="img/labiblio.jpeg" alt="La Biblioteca de la Medianoche" width="150">
+                    <h3>La Biblioteca de la Medianoche</h3>
+                    <p class="autor">Autor: Matt Haig</p>
+                    <p class="categoria">Categoría: Ficción fantástica</p>
+                    <span class="precio">$300.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780451524935-M.jpg" alt="1984" width="150">
+                    <h3>1984</h3>
+                    <p class="autor">Autor: George Orwell</p>
+                    <p class="categoria">Categoría: Ciencia Ficción</p>
+                    <span class="precio">$280.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780307474728-M.jpg" alt="Cien años de soledad" width="150">
+                    <h3>Cien años de soledad</h3>
+                    <p class="autor">Autor: Gabriel García Márquez</p>
+                    <p class="categoria">Categoría: Novela</p>
+                    <span class="precio">$320.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9781451673319-M.jpg" alt="Fahrenheit 451" width="150">
+                    <h3>Fahrenheit 451</h3>
+                    <p class="autor">Autor: Ray Bradbury</p>
+                    <p class="categoria">Categoría: Ciencia Ficción</p>
+                    <span class="precio">$290.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780486411095-M.jpg" alt="Drácula" width="150">
+                    <h3>Drácula</h3>
+                    <p class="autor">Autor: Bram Stoker</p>
+                    <p class="categoria">Categoría: Terror</p>
+                    <span class="precio">$250.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780547928227-M.jpg" alt="El Hobbit" width="150">
+                    <h3>El Hobbit</h3>
+                    <p class="autor">Autor: J.R.R. Tolkien</p>
+                    <p class="categoria">Categoría: Fantasía</p>
+                    <span class="precio">$360.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780486282114-M.jpg" alt="Frankenstein" width="150">
+                    <h3>Frankenstein</h3>
+                    <p class="autor">Autor: Mary Shelley</p>
+                    <p class="categoria">Categoría: Terror</p>
+                    <span class="precio">$230.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780141439518-M.jpg" alt="Orgullo y Prejuicio" width="150">
+                    <h3>Orgullo y Prejuicio</h3>
+                    <p class="autor">Autor: Jane Austen</p>
+                    <p class="categoria">Categoría: Novela</p>
+                    <span class="precio">$270.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780441172719-M.jpg" alt="Dune" width="150">
+                    <h3>Dune</h3>
+                    <p class="autor">Autor: Frank Herbert</p>
+                    <p class="categoria">Categoría: Ciencia Ficción</p>
+                    <span class="precio">$420.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780156012195-M.jpg" alt="El Principito" width="150">
+                    <h3>El Principito</h3>
+                    <p class="autor">Autor: Antoine de Saint-Exupéry</p>
+                    <p class="categoria">Categoría: Fantasía</p>
+                    <span class="precio">$180.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9781501142970-M.jpg" alt="It" width="150">
+                    <h3>It (Eso)</h3>
+                    <p class="autor">Autor: Stephen King</p>
+                    <p class="categoria">Categoría: Terror</p>
+                    <span class="precio">$450.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780486415871-M.jpg" alt="Crimen y Castigo" width="150">
+                    <h3>Crimen y Castigo</h3>
+                    <p class="autor">Autor: Fiódor Dostoyevski</p>
+                    <p class="categoria">Categoría: Novela</p>
+                    <span class="precio">$310.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780756404741-M.jpg" alt="El nombre del viento" width="150">
+                    <h3>El nombre del viento</h3>
+                    <p class="autor">Autor: Patrick Rothfuss</p>
+                    <p class="categoria">Categoría: Fantasía</p>
+                    <span class="precio">$390.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780060850524-M.jpg" alt="Un mundo feliz" width="150">
+                    <h3>Un mundo feliz</h3>
+                    <p class="autor">Autor: Aldous Huxley</p>
+                    <p class="categoria">Categoría: Ciencia Ficción</p>
+                    <span class="precio">$295.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780307743657-M.jpg" alt="El Resplandor" width="150">
+                    <h3>El Resplandor</h3>
+                    <p class="autor">Autor: Stephen King</p>
+                    <p class="categoria">Categoría: Terror</p>
+                    <span class="precio">$380.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780802133908-M.jpg" alt="Pedro Páramo" width="150">
+                    <h3>Pedro Páramo</h3>
+                    <p class="autor">Autor: Juan Rulfo</p>
+                    <p class="categoria">Categoría: Novela</p>
+                    <span class="precio">$210.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780590353427-M.jpg" alt="Harry Potter y la piedra filosofal" width="150">
+                    <h3>Harry Potter y la piedra filosofal</h3>
+                    <p class="autor">Autor: J.K. Rowling</p>
+                    <p class="categoria">Categoría: Fantasía</p>
+                    <span class="precio">$330.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9781400034956-M.jpg" alt="Crónica de una muerte anunciada" width="150">
+                    <h3>Crónica de una muerte anunciada</h3>
+                    <p class="autor">Autor: Gabriel García Márquez</p>
+                    <p class="categoria">Categoría: Novela</p>
+                    <span class="precio">$220.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780143034902-M.jpg" alt="La sombra del viento" width="150">
+                    <h3>La sombra del viento</h3>
+                    <p class="autor">Autor: Carlos Ruiz Zafón</p>
+                    <p class="categoria">Categoría: Novela</p>
+                    <span class="precio">$350.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780439023481-M.jpg" alt="Los Juegos del Hambre" width="150">
+                    <h3>Los Juegos del Hambre</h3>
+                    <p class="autor">Autor: Suzanne Collins</p>
+                    <p class="categoria">Categoría: Ciencia Ficción</p>
+                    <span class="precio">$315.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780062315007-M.jpg" alt="El Alquimista" width="150">
+                    <h3>El Alquimista</h3>
+                    <p class="autor">Autor: Paulo Coelho</p>
+                    <p class="categoria">Categoría: Novela</p>
+                    <span class="precio">$240.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780486290300-M.jpg" alt="La Metamorfosis" width="150">
+                    <h3>La Metamorfosis</h3>
+                    <p class="autor">Autor: Franz Kafka</p>
+                    <p class="categoria">Categoría: Novela</p>
+                    <span class="precio">$190.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780547928210-M.jpg" alt="La Comunidad del Anillo" width="150">
+                    <h3>La Comunidad del Anillo</h3>
+                    <p class="autor">Autor: J.R.R. Tolkien</p>
+                    <p class="categoria">Categoría: Fantasía</p>
+                    <span class="precio">$440.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9781501143106-M.jpg" alt="Misery" width="150">
+                    <h3>Misery</h3>
+                    <p class="autor">Autor: Stephen King</p>
+                    <p class="categoria">Categoría: Terror</p>
+                    <span class="precio">$330.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780156007757-M.jpg" alt="Ensayo sobre la ceguera" width="150">
+                    <h3>Ensayo sobre la ceguera</h3>
+                    <p class="autor">Autor: José Saramago</p>
+                    <p class="categoria">Categoría: Novela</p>
+                    <span class="precio">$310.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780062316097-M.jpg" alt="Sapiens" width="150">
+                    <h3>Sapiens: De animales a dioses</h3>
+                    <p class="autor">Autor: Yuval Noah Harari</p>
+                    <p class="categoria">Categoría: Novela</p>
+                    <span class="precio">$399.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780307474278-M.jpg" alt="El código Da Vinci" width="150">
+                    <h3>El código Da Vinci</h3>
+                    <p class="autor">Autor: Dan Brown</p>
+                    <p class="categoria">Categoría: Novela</p>
+                    <span class="precio">$285.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="img/lallamada.jpeg" alt="La llamada de Cthulhu" width="150">
+                    <h3>La llamada de Cthulhu</h3>
+                    <p class="autor">Autor: H.P. Lovecraft</p>
+                    <p class="categoria">Categoría: Terror</p>
+                    <span class="precio">$225.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+                <article class="tarjeta-libro">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780441569564-M.jpg" alt="Neuromante" width="150">
+                    <h3>Neuromante</h3>
+                    <p class="autor">Autor: William Gibson</p>
+                    <p class="categoria">Categoría: Ciencia Ficción</p>
+                    <span class="precio">$305.00</span>
+                    <button type="button" class="btn-apartar">Apartar Libro</button>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 EXBOOK.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const formBuscador = document.getElementById('formBuscador');
+            const inputBuscar = document.getElementById('inputBuscar');
+            const selectCategoria = document.getElementById('selectCategoria');
+            const libros = document.querySelectorAll('.tarjeta-libro');
+            const sinResultados = document.getElementById('sinResultados');
+            const contador = document.getElementById('contadorApartados');
+
+            function obtenerApartados() {
+                return JSON.parse(localStorage.getItem('librosApartados')) || [];
+            }
+
+            function guardarApartados(apartados) {
+                localStorage.setItem('librosApartados', JSON.stringify(apartados));
+            }
+
+            function actualizarContador() {
+                const apartados = obtenerApartados();
+                if (contador) contador.textContent = `(${apartados.length})`;
+            }
+
+            // Sincronizar botones desactivados de libros ya guardados
+            function sincronizarBotonesApartados() {
+                const apartados = obtenerApartados();
+                const titulosApartados = apartados.map(b => b.titulo.toLowerCase());
+
+                libros.forEach(tarjeta => {
+                    const titulo = tarjeta.querySelector('h3').textContent.trim().toLowerCase();
+                    const btn = tarjeta.querySelector('.btn-apartar');
+
+                    if (btn && titulosApartados.includes(titulo)) {
+                        btn.textContent = '✓ Apartado';
+                        btn.disabled = true;
+                        btn.style.backgroundColor = '#2e7d32';
+                        btn.style.color = '#ffffff';
+                        btn.style.cursor = 'default';
+                    }
+                });
+            }
+
+            // Filtrado dinámico por búsqueda o categoría
+            function filtrarLibros() {
+                const texto = inputBuscar.value.toLowerCase().trim();
+                const categoria = selectCategoria.value.toLowerCase().trim();
+                let encontrados = 0;
+
+                libros.forEach(libro => {
+                    const titulo = libro.querySelector('h3').textContent.toLowerCase();
+                    const autor = libro.querySelector('.autor').textContent.toLowerCase();
+                    const catLibro = libro.querySelector('.categoria').textContent.toLowerCase();
+
+                    const coincideTexto = titulo.includes(texto) || autor.includes(texto);
+                    const coincideCategoria = categoria === "" || catLibro.includes(categoria);
+
+                    if (coincideTexto && coincideCategoria) {
+                        libro.style.display = 'block'; 
+                        encontrados++;
+                    } else {
+                        libro.style.display = 'none'; 
+                    }
+                });
+
+                if (encontrados === 0) {
+                    sinResultados.style.display = 'block';
+                } else {
+                    sinResultados.style.display = 'none';
+                }
+            }
+
+            // Evento Click para Apartar Libro
+            document.querySelectorAll('.tarjeta-libro .btn-apartar').forEach(boton => {
+                boton.addEventListener('click', (e) => {
+                    const btn = e.target;
+                    const tarjeta = btn.closest('.tarjeta-libro');
+
+                    const libro = {
+                        titulo: tarjeta.querySelector('h3').textContent.trim(),
+                        autor: tarjeta.querySelector('.autor').textContent.replace('Autor: ', '').trim(),
+                        categoria: tarjeta.querySelector('.categoria').textContent.replace('Categoría: ', '').trim(),
+                        precio: tarjeta.querySelector('.precio').textContent.trim(),
+                        imagen: tarjeta.querySelector('img').src
+                    };
+
+                    let apartados = obtenerApartados();
+                    const existe = apartados.some(b => b.titulo.toLowerCase() === libro.titulo.toLowerCase());
+
+                    if (!existe) {
+                        apartados.push(libro);
+                        guardarApartados(apartados);
+                        actualizarContador();
+
+                        btn.textContent = '✓ Apartado';
+                        btn.disabled = true;
+                        btn.style.backgroundColor = '#2e7d32';
+                        btn.style.color = '#ffffff';
+                        btn.style.cursor = 'default';
+                    }
+                });
+            });
+
+            inputBuscar.addEventListener('input', filtrarLibros);
+            selectCategoria.addEventListener('change', filtrarLibros);
+
+            formBuscador.addEventListener('submit', (e) => {
+                e.preventDefault();
+                filtrarLibros();
+            });
+
+            // Inicialización
+            actualizarContador();
+            sincronizarBotonesApartados();
+        });
+    </script>
+</body>
+</html>
